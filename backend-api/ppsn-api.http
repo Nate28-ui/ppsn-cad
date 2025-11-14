@@ -1,0 +1,65 @@
+### PPSN Health Check
+GET http://localhost:3000/health
+
+
+### PPSN Login (Demo Admin)
+POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@ppsn.local",
+  "password": "ChangeMe123!"
+}
+
+
+### PPSN Me (use token from login)
+GET http://localhost:3000/api/v1/auth/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3ZWJlM2Q1Ny1lNWJkLTQ3MTYtYWViZS1hNWRjODNhNzdlNWEiLCJ0ZW5hbnRJZCI6ImZkZjkyYzc3LWMyNmQtNDJkNS1hNDkzLWVlMDZhMGNiYmUxOSIsInJvbGUiOiJhZG1pbiIsImVtYWlsIjoiYWRtaW5AcHBzbi5sb2NhbCIsImRpc3BsYXlOYW1lIjoiRGVtbyBBZG1pbiIsImlhdCI6MTc2MzA2NDQ3NywiZXhwIjoxNzYzMTA3Njc3fQ.VVMMDnoKrACbn1YDvsbdhuy37pEoeTe2VOmkLkh9MnY
+
+
+### Create a CAD Call
+POST http://localhost:3000/api/v1/tenants/fdf92c77-c26d-42d5-a493-ee06a0cbbe19/calls
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3ZWJlM2Q1Ny1lNWJkLTQ3MTYtYWViZS1hNWRjODNhNzdlNWEiLCJ0ZW5hbnRJZCI6ImZkZjkyYzc3LWMyNmQtNDJkNS1hNDkzLWVlMDZhMGNiYmUxOSIsInJvbGUiOiJhZG1pbiIsImVtYWlsIjoiYWRtaW5AcHBzbi5sb2NhbCIsImRpc3BsYXlOYW1lIjoiRGVtbyBBZG1pbiIsImlhdCI6MTc2MzA2NDQ3NywiZXhwIjoxNzYzMTA3Njc3fQ.VVMMDnoKrACbn1YDvsbdhuy37pEoeTe2VOmkLkh9MnY
+Content-Type: application/json
+
+{
+  "priority": "1",
+  "type": "911",
+  "description": "Caller reports smoke coming from a 3-story building. No flames visible.",
+  "postalCode": "19103",
+  "lat": 39.9526,
+  "lng": -75.1652
+}
+
+
+### List Open CAD Calls
+GET http://localhost:3000/api/v1/tenants/fdf92c77-c26d-42d5-a493-ee06a0cbbe19/calls?status=open
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3ZWJlM2Q1Ny1lNWJkLTQ3MTYtYWViZS1hNWRjODNhNzdlNWEiLCJ0ZW5hbnRJZCI6ImZkZjkyYzc3LWMyNmQtNDJkNS1hNDkzLWVlMDZhMGNiYmUxOSIsInJvbGUiOiJhZG1pbiIsImVtYWlsIjoiYWRtaW5AcHBzbi5sb2NhbCIsImRpc3BsYXlOYW1lIjoiRGVtbyBBZG1pbiIsImlhdCI6MTc2MzA2NDQ3NywiZXhwIjoxNzYzMTA3Njc3fQ.VVMMDnoKrACbn1YDvsbdhuy37pEoeTe2VOmkLkh9MnY
+
+### Create a Unit
+POST http://localhost:3000/api/v1/tenants/fdf92c77-c26d-42d5-a493-ee06a0cbbe19/units
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3ZWJlM2Q1Ny1lNWJkLTQ3MTYtYWViZS1hNWRjODNhNzdlNWEiLCJ0ZW5hbnRJZCI6ImZkZjkyYzc3LWMyNmQtNDJkNS1hNDkzLWVlMDZhMGNiYmUxOSIsInJvbGUiOiJhZG1pbiIsImVtYWlsIjoiYWRtaW5AcHBzbi5sb2NhbCIsImRpc3BsYXlOYW1lIjoiRGVtbyBBZG1pbiIsImlhdCI6MTc2MzA2NDQ3NywiZXhwIjoxNzYzMTA3Njc3fQ.VVMMDnoKrACbn1YDvsbdhuy37pEoeTe2VOmkLkh9MnY
+Content-Type: application/json
+
+{
+  "badge": "152",
+  "callsign": "5-28",
+  "status": "on_duty"
+}
+
+
+### List Units
+GET http://localhost:3000/api/v1/tenants/fdf92c77-c26d-42d5-a493-ee06a0cbbe19/units
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3ZWJlM2Q1Ny1lNWJkLTQ3MTYtYWViZS1hNWRjODNhNzdlNWEiLCJ0ZW5hbnRJZCI6ImZkZjkyYzc3LWMyNmQtNDJkNS1hNDkzLWVlMDZhMGNiYmUxOSIsInJvbGUiOiJhZG1pbiIsImVtYWlsIjoiYWRtaW5AcHBzbi5sb2NhbCIsImRpc3BsYXlOYW1lIjoiRGVtbyBBZG1pbiIsImlhdCI6MTc2MzA2NDQ3NywiZXhwIjoxNzYzMTA3Njc3fQ.VVMMDnoKrACbn1YDvsbdhuy37pEoeTe2VOmkLkh9MnY
+
+
+### Update Unit Status + Location
+PATCH http://localhost:3000/api/v1/tenants/fdf92c77-c26d-42d5-a493-ee06a0cbbe19/units/501c3b92-4b38-4110-b53d-ec7b3ca30035
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3ZWJlM2Q1Ny1lNWJkLTQ3MTYtYWViZS1hNWRjODNhNzdlNWEiLCJ0ZW5hbnRJZCI6ImZkZjkyYzc3LWMyNmQtNDJkNS1hNDkzLWVlMDZhMGNiYmUxOSIsInJvbGUiOiJhZG1pbiIsImVtYWlsIjoiYWRtaW5AcHBzbi5sb2NhbCIsImRpc3BsYXlOYW1lIjoiRGVtbyBBZG1pbiIsImlhdCI6MTc2MzA2NDQ3NywiZXhwIjoxNzYzMTA3Njc3fQ.VVMMDnoKrACbn1YDvsbdhuy37pEoeTe2VOmkLkh9MnY
+Content-Type: application/json
+
+{
+  "status": "enroute",
+  "lat": 39.9526,
+  "lng": -75.1652
+}
