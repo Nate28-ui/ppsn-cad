@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PPSN CAD – Select Department</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #0A0F18 0%, #0D141F 40%, #080B12 100%);
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* subtle grid + noise, same vibe as auth */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(#ffffff05 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff05 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url('/img/noise.png');
+      opacity: 0.04;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .card {
+      background: #0b1118;
+      border-radius: 12px;
+      padding: 24px 28px;
+      max-width: 720px;
+      width: 100%;
+      box-shadow: 0 22px 40px rgba(0, 0, 0, 0.7);
+      border: 1px solid #1f2933;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .title {
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    .user-block {
+      text-align: right;
+      font-size: 0.8rem;
+    }
+
+    .user-label {
+      color: #9ca3af;
+    }
+
+    .user-name {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .departments {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .dept-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #232b35;
+      background: #0f1720;
+      color: #f9fafb;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background 120ms ease, border-color 120ms ease, transform 80ms ease;
+    }
+
+    .dept-btn:hover {
+      background: #111827;
+      border-color: #3b4250;
+      transform: translateY(-1px);
+    }
+
+    .dept-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dept-name {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .dept-chip {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid #374151;
+      background: #111827;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .dept-meta {
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      min-height: 1.2em;
+      color: #9ca3af;
+    }
+
+    .status.error {
+      color: #fca5a5;
+    }
+
+    .status.ok {
+      color: #6ee7b7;
+    }
+
+    .footer-row {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    .logout-btn {
+      background: transparent;
+      border: none;
+      color: #fca5a5;
+      cursor: pointer;
+      padding: 0;
+      font-size: 0.75rem;
+    }
+
+    .logout-btn:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .top-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .user-block {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="top-row">
+      <div class="title-block">
+        <div class="title">Select Department</div>
+        <div class="subtitle">Choose how you want to log into PPSN CAD for this session.</div>
+      </div>
+      <div class="user-block">
+        <div class="user-label">Signed in as</div>
+        <div id="user-display" class="user-name">Loading…</div>
+      </div>
+    </div>
+
+    <div id="departments" class="departments">
+      <!-- department buttons will be injected here -->
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <div class="footer-row">
+      <div>Departments are based on your CAD permissions.</div>
+      <button id="logout-btn" class="logout-btn" type="button">Log out</button>
+    </div>
+  </div>
+
+  <script src="/departments.js"></script>
+</body>
+</html>
